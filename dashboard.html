@@ -395,7 +395,7 @@
             <div class="sidebar-header">
                 <button id="mobile-menu-trigger"><i data-lucide="menu"></i></button>
                 <a href="index.html" class="logo-brand">
-                    <i data-lucide="trophy"></i> SportGo
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> SportGo
                 </a>
                 <button id="close-sidebar" style="background:none; border:none; color:var(--text);"><i
                         data-lucide="x"></i></button>
@@ -455,13 +455,28 @@
             <div class="content-area">
                 <!-- 1️⃣ DASHBOARD (OVERVIEW) -->
                 <div id="overview" class="dash-section active">
-                    <div class="dashboard-hero-header">
-                        <div>
-                            <span class="hero-eyebrow">CUSTOMER DASHBOARD</span>
-                            <h1 class="cyan-gradient-text" style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; line-height: 1.1; font-family: 'Space Grotesk', sans-serif;">Command Center</h1>
-                            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem;">
-                                <span class="badge-tag success-tag"><i data-lucide="verified" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin-right:4px;"></i> Verified Account</span>
-                                <span class="badge-tag secondary-tag">Renting: Cricket & Badminton</span>
+                    <!-- 🌟 Rich Welcome Note Header -->
+                    <div class="dash-welcome-card">
+                        <div class="dash-welcome-content">
+                            <div class="dash-welcome-badge">
+                                <span class="welcome-pulse"></span>
+                                <span>CUSTOMER DASHBOARD • ACTIVE SESSION</span>
+                            </div>
+                            <h1 class="dash-welcome-title">
+                                Welcome Back, <span class="cyan-gradient-text">Marcus! 👋</span>
+                            </h1>
+                            <p class="dash-welcome-desc">
+                                We're glad to have you back! Your equipment rental slots are active. Easily track your 100% refundable security deposits, check return deadlines, or reserve gear for your upcoming match.
+                            </p>
+                            <div class="dash-welcome-tags">
+                                <span class="dash-pill success-pill"><i data-lucide="shield-check"></i> Verified Account</span>
+                                <span class="dash-pill accent-pill"><i data-lucide="package-check"></i> 2 Active Rentals</span>
+                                <span class="dash-pill warning-pill"><i data-lucide="lock"></i> $200.00 Deposit Held</span>
+                            </div>
+                        </div>
+                        <div class="dash-welcome-graphic">
+                            <div class="welcome-icon-box">
+                                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                             </div>
                         </div>
                     </div>

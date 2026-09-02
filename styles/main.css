@@ -183,14 +183,19 @@ header.scrolled {
     white-space: nowrap;
 }
 
-/* Electric Cyan Accent for Trophy */
 .logo-brand i[data-lucide="trophy"],
-.logo-brand svg.lucide-trophy {
+.logo-brand svg.lucide-trophy,
+.logo-brand .logo-icon {
     width: 36px !important;
     height: 36px !important;
     min-width: 36px;
+    min-height: 36px;
     stroke-width: 2.5px;
+    stroke: var(--accent);
     color: var(--accent);
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 .nav-links {
@@ -434,12 +439,18 @@ footer .container > div:last-child {
 }
 
 .footer-logo i[data-lucide="trophy"],
-.footer-logo svg.lucide-trophy {
+.footer-logo svg.lucide-trophy,
+.footer-logo .logo-icon {
     width: 36px !important;
     height: 36px !important;
     min-width: 36px;
+    min-height: 36px;
     stroke-width: 2.5px;
+    stroke: var(--accent);
     color: var(--accent);
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 footer a {
@@ -555,6 +566,15 @@ footer ul li {
     margin-bottom: 1rem;
     font-size: 1.5rem;
     font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+    .card h3 {
+        min-height: 3.75rem;
+        display: flex;
+        align-items: flex-start;
+    }
 }
 
 .card p {
@@ -1400,7 +1420,7 @@ html[data-theme="light"] body.auth-wrapper {
 .home2-overlay {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(135deg, rgba(7, 11, 20, 0.92) 0%, rgba(11, 19, 43, 0.8) 100%);
+    background: linear-gradient(90deg, rgba(5, 9, 18, 0.94) 0%, rgba(7, 11, 20, 0.82) 55%, rgba(11, 19, 43, 0.65) 100%);
     z-index: 2;
 }
 .home2-overlay::after {
@@ -1415,6 +1435,182 @@ html[data-theme="light"] body.auth-wrapper {
     z-index: 3;
     color: white;
     width: 100%;
+}
+
+/* Light Mode Default: Clean, sharp blue gradient with NO blur or drop shadow */
+.cyan-gradient-text,
+.cyan-gradient-text span,
+.cyan-gradient-text * {
+    background: linear-gradient(135deg, #0077B6 0%, #0096C7 45%, #00D4FF 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: #0077B6 !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+.hero-eyebrow {
+    color: #0096C7 !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Dark Mode / Home 2 Hero: Apply radiant glow and drop-shadow ONLY in dark mode */
+[data-theme="dark"] .cyan-gradient-text,
+[data-theme="dark"] .cyan-gradient-text span,
+[data-theme="dark"] .cyan-gradient-text *,
+.home2-hero .cyan-gradient-text,
+.home2-hero .cyan-gradient-text span,
+.home2-hero .cyan-gradient-text * {
+    background: linear-gradient(135deg, #FFFFFF 0%, #5BEBFB 45%, #00D4FF 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: #00D4FF !important;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 25px rgba(0, 212, 255, 0.6)) !important;
+}
+
+[data-theme="dark"] .hero-eyebrow,
+.home2-hero .hero-eyebrow {
+    color: #00E5FF !important;
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.6) !important;
+}
+
+.home2-hero h1.cyan-gradient-text {
+    font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+/* 🌟 DASHBOARD WELCOME NOTE CARD */
+.dash-welcome-card {
+    background: linear-gradient(135deg, var(--card-bg) 0%, rgba(0, 212, 255, 0.08) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
+}
+
+.dash-welcome-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.dash-welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.welcome-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 212, 255, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+}
+
+.dash-welcome-title {
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
+}
+
+.dash-welcome-desc {
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    opacity: 0.85;
+    max-width: 780px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-family: 'Inter', sans-serif;
+}
+
+.dash-welcome-tags {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dash-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.dash-pill.success-pill {
+    color: #10B981;
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.dash-pill.accent-pill {
+    color: var(--accent);
+    border-color: rgba(0, 212, 255, 0.3);
+    background: rgba(0, 212, 255, 0.08);
+}
+
+.dash-pill.warning-pill {
+    color: #F59E0B;
+    border-color: rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.welcome-icon-box {
+    width: 90px;
+    height: 90px;
+    border-radius: 24px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .dash-welcome-graphic {
+        display: none;
+    }
 }
 .home2-grid {
     display: grid;
